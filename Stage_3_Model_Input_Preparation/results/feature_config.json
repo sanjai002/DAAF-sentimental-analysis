@@ -1,0 +1,72 @@
+{
+  "stage": 3,
+  "text_column": "clean_text",
+  "vader": {
+    "input_files": {
+      "train": "Stage_3_Model_Input_Preparation/results/vader_inputs/train_vader_input.csv",
+      "validation": "Stage_3_Model_Input_Preparation/results/vader_inputs/validation_vader_input.csv",
+      "test": "Stage_3_Model_Input_Preparation/results/vader_inputs/test_vader_input.csv"
+    }
+  },
+  "distilbert": {
+    "model_name": "distilbert-base-uncased",
+    "max_length": 128,
+    "batch_size": 32,
+    "padding": "max_length",
+    "truncation": true
+  },
+  "emoji": {
+    "features": {
+      "identity_min_df": 2,
+      "use_adjacent_pair_features": true,
+      "pair_min_df": 2,
+      "count_cap": 10
+    },
+    "numeric_features": [
+      "emoji_count",
+      "unique_emoji_count",
+      "repeated_emoji_count",
+      "max_repetition",
+      "recognized_emoji_count",
+      "unknown_emoji_count",
+      "unknown_emoji_ratio",
+      "lexicon_coverage",
+      "positive_emoji_score",
+      "negative_emoji_score",
+      "neutral_emoji_score",
+      "sentiment_balance",
+      "positive_emoji_count",
+      "negative_emoji_count",
+      "neutral_emoji_count",
+      "sentiment_consistency"
+    ],
+    "feature_dimension": 819,
+    "extractor_fitted_on": "Emoji Sentiment Ranking annotation rows (TweetEval train/validation contain no emojis)",
+    "training_rows": 2336,
+    "training_annotated_occurrences": 156941,
+    "extractor_file": "Stage_4_Sentiment_Engines/results/models/emoji/emoji_feature_extractor.joblib",
+    "matrix_files": {
+      "train": "Stage_3_Model_Input_Preparation/results/model_inputs/emoji/train_emoji_features.npz",
+      "validation": "Stage_3_Model_Input_Preparation/results/model_inputs/emoji/validation_emoji_features.npz",
+      "test": "Stage_3_Model_Input_Preparation/results/model_inputs/emoji/test_emoji_features.npz"
+    },
+    "availability_rule": "recognized_emoji_count >= 1",
+    "evidence_status_counts": {
+      "train": {
+        "no_emoji": 45615.0,
+        "available": 0.0,
+        "unrecognized_only": 0.0
+      },
+      "validation": {
+        "no_emoji": 2000.0,
+        "available": 0.0,
+        "unrecognized_only": 0.0
+      },
+      "test": {
+        "no_emoji": 11451.0,
+        "available": 755.0,
+        "unrecognized_only": 78.0
+      }
+    }
+  }
+}

@@ -7,12 +7,13 @@ __pycache__/
 *.egg-info/
 
 # Large / regenerable artefacts (recreate by running the notebooks)
-data/raw/hf_cache/
-data/model_inputs/
-models/*/best_model/*.safetensors
-models/*/best_model/*.bin
+core/data/raw/hf_cache/
+Stage_3_Model_Input_Preparation/results/model_inputs/
+Stage_4_Sentiment_Engines/results/models/*/best_model/*.safetensors
+Stage_4_Sentiment_Engines/results/models/*/best_model/*.bin
 
 # OS / editor
 .DS_Store
 .vscode/
-scripts/presentations/node_modules/
+core/tools/presentations/node_modules/
+core/tools/presentations/content.json

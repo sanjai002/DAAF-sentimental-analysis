@@ -1,0 +1,39 @@
+{
+  "project_name": "Sentiment Analysis Using DAAF",
+  "project_subtitle": "Dynamic Adaptive Aggregation Fusion",
+  "version": "1.0.0",
+  "random_seed": 42,
+  "dataset": {
+    "repository": "cardiffnlp/tweet_eval",
+    "configuration": "sentiment",
+    "splits": ["train", "validation", "test"],
+    "expected_counts": {"train": 45615, "validation": 2000, "test": 12284}
+  },
+  "labels": {
+    "class_order": ["Negative", "Neutral", "Positive"],
+    "id_to_name": {"0": "Negative", "1": "Neutral", "2": "Positive"}
+  },
+  "paths": {
+    "data_raw": "core/data/raw",
+    "data_model_inputs": "Stage_3_Model_Input_Preparation/results/model_inputs",
+    "emoji_resource_dir": "core/data/resources/emoji_lexicon",
+    "nltk_data": "core/data/resources/nltk_data",
+    "hf_cache": "core/data/raw/hf_cache",
+    "models_vader": "Stage_4_Sentiment_Engines/results/models/vader",
+    "models_distilbert": "Stage_4_Sentiment_Engines/results/models/distilbert",
+    "models_emoji": "Stage_4_Sentiment_Engines/results/models/emoji",
+    "models_fuzzy": "Stage_5_DAAF_Fusion/results/models/fuzzy_system"
+  },
+  "stage_folders": {
+    "1": "Stage_1_Tweet_Preprocessing",
+    "2": "Stage_2_Data_Cleaning_EDA",
+    "3": "Stage_3_Model_Input_Preparation",
+    "4": "Stage_4_Sentiment_Engines",
+    "5": "Stage_5_DAAF_Fusion",
+    "6": "Stage_6_Evaluation_and_App"
+  },
+  "app": {
+    "max_input_characters": 1000,
+    "store_user_text": false
+  }
+}

@@ -9,9 +9,9 @@ description = "Sentiment Analysis Using DAAF (Dynamic Adaptive Aggregation Fusio
 requires-python = ">=3.10"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["core/src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
+testpaths = ["core/tests"]
+pythonpath = ["core/src"]
 markers = ["models: tests that need trained model artifacts (Stage 4/5)"]

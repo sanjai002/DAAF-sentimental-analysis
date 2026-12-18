@@ -1,0 +1,32 @@
+{
+  "model_name": "distilbert-base-uncased",
+  "checkpoint": "Stage_4_Sentiment_Engines/results/models/distilbert/best_model",
+  "best_epoch": 3,
+  "best_validation_macro_f1": 0.7332570146414706,
+  "num_parameters": 66955779,
+  "config": {
+    "model_name": "distilbert-base-uncased",
+    "max_length": 128,
+    "batch_size": 32,
+    "eval_batch_size": 128,
+    "num_labels": 3,
+    "padding": "max_length",
+    "truncation": true,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "max_epochs": 3,
+    "early_stopping_metric": "validation_macro_f1",
+    "early_stopping_patience": 1,
+    "gradient_clip_norm": 1.0,
+    "loss": "CrossEntropyLoss",
+    "random_seed": 42,
+    "dynamic_batch_trimming": true,
+    "cpu_threads": 4,
+    "reuse_existing_checkpoint": true,
+    "checkpoint_every_steps": 200,
+    "group_by_length": true,
+    "max_epochs_note": "Specification default is 5. Set to 3 for the executed CPU-only run (AMD Ryzen 5 3500U, ~1.8 h/epoch); early stopping on validation macro F1 remains active. Use 5 on a GPU."
+  }
+}
