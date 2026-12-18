@@ -1,0 +1,76 @@
+{
+  "dataset": {
+    "repository": "cardiffnlp/tweet_eval",
+    "configuration": "sentiment",
+    "revision": {
+      "sha": "b3a375baf0f409c77e6bc7aa35102b7b3534f8be",
+      "last_modified": "2024-01-04 16:40:33+00:00"
+    },
+    "datasets_fingerprints": {
+      "train": "17601d7b30ad36da",
+      "validation": "96cfe0d503f5182d",
+      "test": "c70d63b8adb64464"
+    },
+    "label_names": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "counts": {
+      "train": 45615,
+      "validation": 2000,
+      "test": 12284
+    },
+    "expected_counts": {
+      "train": 45615,
+      "validation": 2000,
+      "test": 12284
+    },
+    "files": {
+      "train": "tweeteval_sentiment_train_raw.csv",
+      "validation": "tweeteval_sentiment_validation_raw.csv",
+      "test": "tweeteval_sentiment_test_raw.csv"
+    },
+    "sample_id_format": "<split>_<6-digit 1-based index within the official split>"
+  },
+  "stage_1_files": {
+    "train": "train_processed.csv",
+    "validation": "validation_processed.csv",
+    "test": "test_processed.csv"
+  },
+  "schema": [
+    "sample_id",
+    "split",
+    "original_text",
+    "processed_text",
+    "label"
+  ],
+  "label_mapping": {
+    "0": "Negative",
+    "1": "Neutral",
+    "2": "Positive"
+  },
+  "environment": {
+    "python_version": "3.11.18",
+    "platform": "Linux-6.16.3-76061603-generic-x86_64-with-glibc2.35",
+    "processor": "x86_64",
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "3.1.2",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "nltk": "3.10.4",
+      "emoji": "2.16.0",
+      "streamlit": "1.68.0",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "joblib": "1.6.0",
+      "scikit-fuzzy": "0.5.0"
+    },
+    "torch_cuda_available": false,
+    "torch_num_threads": 4
+  }
+}

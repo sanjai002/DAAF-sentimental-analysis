@@ -1,0 +1,914 @@
+{
+  "engine": "mamdani",
+  "description": "Mamdani fuzzy inference: fuzzification with configurable membership functions, AND=min, OR=max, implication=min (clipping), aggregation=max, centroid defuzzification over a discretised [0,1] output universe.",
+  "universe_resolution": 201,
+  "and_operator": "min",
+  "or_operator": "max",
+  "implication": "min",
+  "aggregation": "max",
+  "defuzzification": "centroid",
+  "no_rule_fired_value": 0.0,
+  "output": {
+    "name": "reliability",
+    "terms": {
+      "low": {
+        "type": "trapmf",
+        "params": [
+          0.0,
+          0.0,
+          0.15,
+          0.45
+        ]
+      },
+      "medium": {
+        "type": "trimf",
+        "params": [
+          0.25,
+          0.5,
+          0.75
+        ]
+      },
+      "high": {
+        "type": "trapmf",
+        "params": [
+          0.55,
+          0.85,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "variants": {
+    "confidence_only": [
+      "confidence"
+    ],
+    "confidence_uncertainty": [
+      "confidence",
+      "uncertainty"
+    ],
+    "with_agreement": [
+      "confidence",
+      "uncertainty",
+      "agreement"
+    ]
+  },
+  "default_variant": "confidence_uncertainty",
+  "branches": {
+    "vader": {
+      "inputs": {
+        "confidence": {
+          "description": "Mapped-probability confidence rescaled: (max_p - 1/3) / (2/3)",
+          "terms": {
+            "low": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.2,
+                0.45
+              ]
+            },
+            "medium": {
+              "type": "trimf",
+              "params": [
+                0.2,
+                0.5,
+                0.8
+              ]
+            },
+            "high": {
+              "type": "trapmf",
+              "params": [
+                0.55,
+                0.8,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "strength": {
+          "description": "Absolute VADER compound score |compound|",
+          "terms": {
+            "weak": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.05,
+                0.3
+              ]
+            },
+            "moderate": {
+              "type": "trimf",
+              "params": [
+                0.1,
+                0.4,
+                0.7
+              ]
+            },
+            "strong": {
+              "type": "trapmf",
+              "params": [
+                0.45,
+                0.75,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "polarity_gap": {
+          "description": "|vader_positive - vader_negative| (raw lexicon evidence difference)",
+          "terms": {
+            "small": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.05,
+                0.25
+              ]
+            },
+            "large": {
+              "type": "trapmf",
+              "params": [
+                0.1,
+                0.4,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "consistency": {
+          "description": "1 if the threshold-based compound class equals the mapped class, else 0",
+          "terms": {
+            "no": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.3,
+                0.7
+              ]
+            },
+            "yes": {
+              "type": "trapmf",
+              "params": [
+                0.3,
+                0.7,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "agreement": {
+          "description": "Fraction of other available branches predicting the same class",
+          "terms": {
+            "low": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.25,
+                0.6
+              ]
+            },
+            "high": {
+              "type": "trapmf",
+              "params": [
+                0.4,
+                0.75,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        }
+      },
+      "rules": [
+        {
+          "group": "confidence",
+          "if": [
+            {
+              "input": "confidence",
+              "is": "high"
+            }
+          ],
+          "operator": "AND",
+          "then": "high",
+          "weight": 1.0
+        },
+        {
+          "group": "confidence",
+          "if": [
+            {
+              "input": "confidence",
+              "is": "medium"
+            }
+          ],
+          "operator": "AND",
+          "then": "medium",
+          "weight": 1.0
+        },
+        {
+          "group": "confidence",
+          "if": [
+            {
+              "input": "confidence",
+              "is": "low"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "strength",
+              "is": "strong"
+            },
+            {
+              "input": "consistency",
+              "is": "yes"
+            }
+          ],
+          "operator": "AND",
+          "then": "high",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "strength",
+              "is": "moderate"
+            }
+          ],
+          "operator": "AND",
+          "then": "medium",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "strength",
+              "is": "weak"
+            },
+            {
+              "input": "polarity_gap",
+              "is": "small"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "polarity_gap",
+              "is": "large"
+            },
+            {
+              "input": "consistency",
+              "is": "yes"
+            }
+          ],
+          "operator": "AND",
+          "then": "high",
+          "weight": 0.7
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "consistency",
+              "is": "no"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 1.0
+        },
+        {
+          "group": "agreement",
+          "if": [
+            {
+              "input": "agreement",
+              "is": "high"
+            }
+          ],
+          "operator": "AND",
+          "then": "high",
+          "weight": 0.6
+        },
+        {
+          "group": "agreement",
+          "if": [
+            {
+              "input": "agreement",
+              "is": "low"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 0.6
+        }
+      ]
+    },
+    "distilbert": {
+      "inputs": {
+        "confidence": {
+          "description": "Softmax max-probability rescaled: (max_p - 1/3) / (2/3)",
+          "terms": {
+            "low": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.2,
+                0.45
+              ]
+            },
+            "medium": {
+              "type": "trimf",
+              "params": [
+                0.2,
+                0.5,
+                0.8
+              ]
+            },
+            "high": {
+              "type": "trapmf",
+              "params": [
+                0.55,
+                0.8,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "certainty": {
+          "description": "1 - normalised entropy, H(P)/log(3)",
+          "terms": {
+            "low": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.2,
+                0.45
+              ]
+            },
+            "medium": {
+              "type": "trimf",
+              "params": [
+                0.2,
+                0.5,
+                0.8
+              ]
+            },
+            "high": {
+              "type": "trapmf",
+              "params": [
+                0.55,
+                0.8,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "margin": {
+          "description": "Top-1 minus top-2 probability",
+          "terms": {
+            "small": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.15,
+                0.4
+              ]
+            },
+            "medium": {
+              "type": "trimf",
+              "params": [
+                0.2,
+                0.45,
+                0.7
+              ]
+            },
+            "large": {
+              "type": "trapmf",
+              "params": [
+                0.5,
+                0.75,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "agreement": {
+          "description": "Fraction of other available branches predicting the same class",
+          "terms": {
+            "low": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.25,
+                0.6
+              ]
+            },
+            "high": {
+              "type": "trapmf",
+              "params": [
+                0.4,
+                0.75,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        }
+      },
+      "rules": [
+        {
+          "group": "confidence",
+          "if": [
+            {
+              "input": "confidence",
+              "is": "high"
+            }
+          ],
+          "operator": "AND",
+          "then": "high",
+          "weight": 1.0
+        },
+        {
+          "group": "confidence",
+          "if": [
+            {
+              "input": "confidence",
+              "is": "medium"
+            }
+          ],
+          "operator": "AND",
+          "then": "medium",
+          "weight": 1.0
+        },
+        {
+          "group": "confidence",
+          "if": [
+            {
+              "input": "confidence",
+              "is": "low"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "certainty",
+              "is": "high"
+            },
+            {
+              "input": "margin",
+              "is": "large"
+            }
+          ],
+          "operator": "AND",
+          "then": "high",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "certainty",
+              "is": "medium"
+            }
+          ],
+          "operator": "AND",
+          "then": "medium",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "margin",
+              "is": "medium"
+            }
+          ],
+          "operator": "AND",
+          "then": "medium",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "certainty",
+              "is": "low"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "margin",
+              "is": "small"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 1.0
+        },
+        {
+          "group": "agreement",
+          "if": [
+            {
+              "input": "agreement",
+              "is": "high"
+            }
+          ],
+          "operator": "AND",
+          "then": "high",
+          "weight": 0.6
+        },
+        {
+          "group": "agreement",
+          "if": [
+            {
+              "input": "agreement",
+              "is": "low"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 0.6
+        }
+      ]
+    },
+    "emoji": {
+      "inputs": {
+        "confidence": {
+          "description": "Emoji-classifier max-probability rescaled: (max_p - 1/3) / (2/3)",
+          "terms": {
+            "low": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.2,
+                0.45
+              ]
+            },
+            "medium": {
+              "type": "trimf",
+              "params": [
+                0.2,
+                0.5,
+                0.8
+              ]
+            },
+            "high": {
+              "type": "trapmf",
+              "params": [
+                0.55,
+                0.8,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "evidence": {
+          "description": "min(1, recognized_emoji_count / 3)",
+          "terms": {
+            "low": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.2,
+                0.45
+              ]
+            },
+            "medium": {
+              "type": "trimf",
+              "params": [
+                0.2,
+                0.5,
+                0.8
+              ]
+            },
+            "high": {
+              "type": "trapmf",
+              "params": [
+                0.55,
+                0.8,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "coverage": {
+          "description": "Lexicon coverage: recognized / total emojis",
+          "terms": {
+            "low": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.2,
+                0.45
+              ]
+            },
+            "medium": {
+              "type": "trimf",
+              "params": [
+                0.2,
+                0.5,
+                0.8
+              ]
+            },
+            "high": {
+              "type": "trapmf",
+              "params": [
+                0.55,
+                0.8,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "consistency": {
+          "description": "Share of recognised polar emojis agreeing with the dominant polarity",
+          "terms": {
+            "low": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.2,
+                0.45
+              ]
+            },
+            "medium": {
+              "type": "trimf",
+              "params": [
+                0.2,
+                0.5,
+                0.8
+              ]
+            },
+            "high": {
+              "type": "trapmf",
+              "params": [
+                0.55,
+                0.8,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "polarity": {
+          "description": "min(1, |mean lexicon sentiment score| / 0.5)",
+          "terms": {
+            "weak": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.1,
+                0.35
+              ]
+            },
+            "moderate": {
+              "type": "trimf",
+              "params": [
+                0.2,
+                0.45,
+                0.7
+              ]
+            },
+            "strong": {
+              "type": "trapmf",
+              "params": [
+                0.5,
+                0.75,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "agreement": {
+          "description": "Fraction of other available branches predicting the same class",
+          "terms": {
+            "low": {
+              "type": "trapmf",
+              "params": [
+                0.0,
+                0.0,
+                0.25,
+                0.6
+              ]
+            },
+            "high": {
+              "type": "trapmf",
+              "params": [
+                0.4,
+                0.75,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        }
+      },
+      "rules": [
+        {
+          "group": "confidence",
+          "if": [
+            {
+              "input": "confidence",
+              "is": "high"
+            }
+          ],
+          "operator": "AND",
+          "then": "high",
+          "weight": 1.0
+        },
+        {
+          "group": "confidence",
+          "if": [
+            {
+              "input": "confidence",
+              "is": "medium"
+            }
+          ],
+          "operator": "AND",
+          "then": "medium",
+          "weight": 1.0
+        },
+        {
+          "group": "confidence",
+          "if": [
+            {
+              "input": "confidence",
+              "is": "low"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "polarity",
+              "is": "strong"
+            },
+            {
+              "input": "consistency",
+              "is": "high"
+            },
+            {
+              "input": "coverage",
+              "is": "high"
+            }
+          ],
+          "operator": "AND",
+          "then": "high",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "evidence",
+              "is": "high"
+            },
+            {
+              "input": "consistency",
+              "is": "high"
+            }
+          ],
+          "operator": "AND",
+          "then": "high",
+          "weight": 0.7
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "polarity",
+              "is": "moderate"
+            }
+          ],
+          "operator": "AND",
+          "then": "medium",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "evidence",
+              "is": "medium"
+            }
+          ],
+          "operator": "AND",
+          "then": "medium",
+          "weight": 0.5
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "polarity",
+              "is": "weak"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "coverage",
+              "is": "low"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 1.0
+        },
+        {
+          "group": "uncertainty",
+          "if": [
+            {
+              "input": "consistency",
+              "is": "low"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 1.0
+        },
+        {
+          "group": "agreement",
+          "if": [
+            {
+              "input": "agreement",
+              "is": "high"
+            }
+          ],
+          "operator": "AND",
+          "then": "high",
+          "weight": 0.6
+        },
+        {
+          "group": "agreement",
+          "if": [
+            {
+              "input": "agreement",
+              "is": "low"
+            }
+          ],
+          "operator": "AND",
+          "then": "low",
+          "weight": 0.6
+        }
+      ]
+    }
+  }
+}

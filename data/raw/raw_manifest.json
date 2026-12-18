@@ -1,0 +1,34 @@
+{
+  "repository": "cardiffnlp/tweet_eval",
+  "configuration": "sentiment",
+  "revision": {
+    "sha": "b3a375baf0f409c77e6bc7aa35102b7b3534f8be",
+    "last_modified": "2024-01-04 16:40:33+00:00"
+  },
+  "datasets_fingerprints": {
+    "train": "17601d7b30ad36da",
+    "validation": "96cfe0d503f5182d",
+    "test": "c70d63b8adb64464"
+  },
+  "label_names": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "counts": {
+    "train": 45615,
+    "validation": 2000,
+    "test": 12284
+  },
+  "expected_counts": {
+    "train": 45615,
+    "validation": 2000,
+    "test": 12284
+  },
+  "files": {
+    "train": "tweeteval_sentiment_train_raw.csv",
+    "validation": "tweeteval_sentiment_validation_raw.csv",
+    "test": "tweeteval_sentiment_test_raw.csv"
+  },
+  "sample_id_format": "<split>_<6-digit 1-based index within the official split>"
+}

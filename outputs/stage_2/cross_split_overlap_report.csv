@@ -1,0 +1,4 @@
+split_a,split_b,text_column,shared_unique_texts,rows_in_a,rows_in_b,shared_texts_with_conflicting_labels
+train,validation,clean_text,0,0,0,0
+train,test,clean_text,0,0,0,0
+validation,test,clean_text,0,0,0,0

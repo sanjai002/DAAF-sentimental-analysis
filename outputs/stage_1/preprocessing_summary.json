@@ -1,0 +1,69 @@
+{
+  "stage": 1,
+  "description": "URL and mention normalisation; all other content preserved",
+  "rules": {
+    "url_pattern": "(?:https?://|www\\.)[A-Za-z0-9\\-._~:/?\\[\\]@!$&'()*+,;=%]*[A-Za-z0-9/_\\-=%~]",
+    "url_replacement": "http",
+    "mention_pattern": "(?<![\\w@])@\\w+",
+    "mention_replacement": "@user",
+    "lowercase": false,
+    "remove_emojis": false,
+    "remove_hashtags": false,
+    "remove_punctuation": false,
+    "stemming": false,
+    "lemmatization": false,
+    "stopword_removal": false
+  },
+  "per_split": [
+    {
+      "split": "train",
+      "records": 45615,
+      "records_changed": 394,
+      "records_with_url": 92,
+      "urls_normalized": 95,
+      "records_with_mention": 13390,
+      "mentions_found": 17137,
+      "mentions_already_user": 16830,
+      "mentions_rewritten": 307,
+      "records_with_emoji": 0,
+      "emoji_sequence_preserved": 45615,
+      "hashtags_preserved": 45615,
+      "other_text_unchanged": 45615,
+      "records_removed": 0
+    },
+    {
+      "split": "validation",
+      "records": 2000,
+      "records_changed": 21,
+      "records_with_url": 5,
+      "urls_normalized": 5,
+      "records_with_mention": 620,
+      "mentions_found": 796,
+      "mentions_already_user": 780,
+      "mentions_rewritten": 16,
+      "records_with_emoji": 0,
+      "emoji_sequence_preserved": 2000,
+      "hashtags_preserved": 2000,
+      "other_text_unchanged": 2000,
+      "records_removed": 0
+    },
+    {
+      "split": "test",
+      "records": 12284,
+      "records_changed": 602,
+      "records_with_url": 376,
+      "urls_normalized": 379,
+      "records_with_mention": 4979,
+      "mentions_found": 8352,
+      "mentions_already_user": 8112,
+      "mentions_rewritten": 240,
+      "records_with_emoji": 809,
+      "emoji_sequence_preserved": 12284,
+      "hashtags_preserved": 12284,
+      "other_text_unchanged": 12284,
+      "records_removed": 0
+    }
+  ],
+  "records_removed": 0,
+  "records_modified_total": 1017
+}

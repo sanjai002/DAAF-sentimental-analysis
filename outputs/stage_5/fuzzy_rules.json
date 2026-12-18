@@ -1,0 +1,631 @@
+{
+  "variants": {
+    "confidence_only": [
+      "confidence"
+    ],
+    "confidence_uncertainty": [
+      "confidence",
+      "uncertainty"
+    ],
+    "with_agreement": [
+      "confidence",
+      "uncertainty",
+      "agreement"
+    ]
+  },
+  "selected_variant": "with_agreement",
+  "rules": {
+    "vader": [
+      {
+        "group": "confidence",
+        "if": [
+          {
+            "input": "confidence",
+            "is": "high"
+          }
+        ],
+        "operator": "AND",
+        "then": "high",
+        "weight": 1.0
+      },
+      {
+        "group": "confidence",
+        "if": [
+          {
+            "input": "confidence",
+            "is": "medium"
+          }
+        ],
+        "operator": "AND",
+        "then": "medium",
+        "weight": 1.0
+      },
+      {
+        "group": "confidence",
+        "if": [
+          {
+            "input": "confidence",
+            "is": "low"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "strength",
+            "is": "strong"
+          },
+          {
+            "input": "consistency",
+            "is": "yes"
+          }
+        ],
+        "operator": "AND",
+        "then": "high",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "strength",
+            "is": "moderate"
+          }
+        ],
+        "operator": "AND",
+        "then": "medium",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "strength",
+            "is": "weak"
+          },
+          {
+            "input": "polarity_gap",
+            "is": "small"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "polarity_gap",
+            "is": "large"
+          },
+          {
+            "input": "consistency",
+            "is": "yes"
+          }
+        ],
+        "operator": "AND",
+        "then": "high",
+        "weight": 0.7
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "consistency",
+            "is": "no"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 1.0
+      },
+      {
+        "group": "agreement",
+        "if": [
+          {
+            "input": "agreement",
+            "is": "high"
+          }
+        ],
+        "operator": "AND",
+        "then": "high",
+        "weight": 0.6
+      },
+      {
+        "group": "agreement",
+        "if": [
+          {
+            "input": "agreement",
+            "is": "low"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 0.6
+      }
+    ],
+    "distilbert": [
+      {
+        "group": "confidence",
+        "if": [
+          {
+            "input": "confidence",
+            "is": "high"
+          }
+        ],
+        "operator": "AND",
+        "then": "high",
+        "weight": 1.0
+      },
+      {
+        "group": "confidence",
+        "if": [
+          {
+            "input": "confidence",
+            "is": "medium"
+          }
+        ],
+        "operator": "AND",
+        "then": "medium",
+        "weight": 1.0
+      },
+      {
+        "group": "confidence",
+        "if": [
+          {
+            "input": "confidence",
+            "is": "low"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "certainty",
+            "is": "high"
+          },
+          {
+            "input": "margin",
+            "is": "large"
+          }
+        ],
+        "operator": "AND",
+        "then": "high",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "certainty",
+            "is": "medium"
+          }
+        ],
+        "operator": "AND",
+        "then": "medium",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "margin",
+            "is": "medium"
+          }
+        ],
+        "operator": "AND",
+        "then": "medium",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "certainty",
+            "is": "low"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "margin",
+            "is": "small"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 1.0
+      },
+      {
+        "group": "agreement",
+        "if": [
+          {
+            "input": "agreement",
+            "is": "high"
+          }
+        ],
+        "operator": "AND",
+        "then": "high",
+        "weight": 0.6
+      },
+      {
+        "group": "agreement",
+        "if": [
+          {
+            "input": "agreement",
+            "is": "low"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 0.6
+      }
+    ],
+    "emoji": [
+      {
+        "group": "confidence",
+        "if": [
+          {
+            "input": "confidence",
+            "is": "high"
+          }
+        ],
+        "operator": "AND",
+        "then": "high",
+        "weight": 1.0
+      },
+      {
+        "group": "confidence",
+        "if": [
+          {
+            "input": "confidence",
+            "is": "medium"
+          }
+        ],
+        "operator": "AND",
+        "then": "medium",
+        "weight": 1.0
+      },
+      {
+        "group": "confidence",
+        "if": [
+          {
+            "input": "confidence",
+            "is": "low"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "polarity",
+            "is": "strong"
+          },
+          {
+            "input": "consistency",
+            "is": "high"
+          },
+          {
+            "input": "coverage",
+            "is": "high"
+          }
+        ],
+        "operator": "AND",
+        "then": "high",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "evidence",
+            "is": "high"
+          },
+          {
+            "input": "consistency",
+            "is": "high"
+          }
+        ],
+        "operator": "AND",
+        "then": "high",
+        "weight": 0.7
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "polarity",
+            "is": "moderate"
+          }
+        ],
+        "operator": "AND",
+        "then": "medium",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "evidence",
+            "is": "medium"
+          }
+        ],
+        "operator": "AND",
+        "then": "medium",
+        "weight": 0.5
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "polarity",
+            "is": "weak"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "coverage",
+            "is": "low"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 1.0
+      },
+      {
+        "group": "uncertainty",
+        "if": [
+          {
+            "input": "consistency",
+            "is": "low"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 1.0
+      },
+      {
+        "group": "agreement",
+        "if": [
+          {
+            "input": "agreement",
+            "is": "high"
+          }
+        ],
+        "operator": "AND",
+        "then": "high",
+        "weight": 0.6
+      },
+      {
+        "group": "agreement",
+        "if": [
+          {
+            "input": "agreement",
+            "is": "low"
+          }
+        ],
+        "operator": "AND",
+        "then": "low",
+        "weight": 0.6
+      }
+    ]
+  },
+  "readable": [
+    {
+      "branch": "vader",
+      "group": "confidence",
+      "rule": "IF confidence is high THEN reliability is high",
+      "weight": 1.0
+    },
+    {
+      "branch": "vader",
+      "group": "confidence",
+      "rule": "IF confidence is medium THEN reliability is medium",
+      "weight": 1.0
+    },
+    {
+      "branch": "vader",
+      "group": "confidence",
+      "rule": "IF confidence is low THEN reliability is low",
+      "weight": 1.0
+    },
+    {
+      "branch": "vader",
+      "group": "uncertainty",
+      "rule": "IF strength is strong AND consistency is yes THEN reliability is high",
+      "weight": 1.0
+    },
+    {
+      "branch": "vader",
+      "group": "uncertainty",
+      "rule": "IF strength is moderate THEN reliability is medium",
+      "weight": 1.0
+    },
+    {
+      "branch": "vader",
+      "group": "uncertainty",
+      "rule": "IF strength is weak AND polarity_gap is small THEN reliability is low",
+      "weight": 1.0
+    },
+    {
+      "branch": "vader",
+      "group": "uncertainty",
+      "rule": "IF polarity_gap is large AND consistency is yes THEN reliability is high (weight 0.7)",
+      "weight": 0.7
+    },
+    {
+      "branch": "vader",
+      "group": "uncertainty",
+      "rule": "IF consistency is no THEN reliability is low",
+      "weight": 1.0
+    },
+    {
+      "branch": "vader",
+      "group": "agreement",
+      "rule": "IF agreement is high THEN reliability is high (weight 0.6)",
+      "weight": 0.6
+    },
+    {
+      "branch": "vader",
+      "group": "agreement",
+      "rule": "IF agreement is low THEN reliability is low (weight 0.6)",
+      "weight": 0.6
+    },
+    {
+      "branch": "distilbert",
+      "group": "confidence",
+      "rule": "IF confidence is high THEN reliability is high",
+      "weight": 1.0
+    },
+    {
+      "branch": "distilbert",
+      "group": "confidence",
+      "rule": "IF confidence is medium THEN reliability is medium",
+      "weight": 1.0
+    },
+    {
+      "branch": "distilbert",
+      "group": "confidence",
+      "rule": "IF confidence is low THEN reliability is low",
+      "weight": 1.0
+    },
+    {
+      "branch": "distilbert",
+      "group": "uncertainty",
+      "rule": "IF certainty is high AND margin is large THEN reliability is high",
+      "weight": 1.0
+    },
+    {
+      "branch": "distilbert",
+      "group": "uncertainty",
+      "rule": "IF certainty is medium THEN reliability is medium",
+      "weight": 1.0
+    },
+    {
+      "branch": "distilbert",
+      "group": "uncertainty",
+      "rule": "IF margin is medium THEN reliability is medium",
+      "weight": 1.0
+    },
+    {
+      "branch": "distilbert",
+      "group": "uncertainty",
+      "rule": "IF certainty is low THEN reliability is low",
+      "weight": 1.0
+    },
+    {
+      "branch": "distilbert",
+      "group": "uncertainty",
+      "rule": "IF margin is small THEN reliability is low",
+      "weight": 1.0
+    },
+    {
+      "branch": "distilbert",
+      "group": "agreement",
+      "rule": "IF agreement is high THEN reliability is high (weight 0.6)",
+      "weight": 0.6
+    },
+    {
+      "branch": "distilbert",
+      "group": "agreement",
+      "rule": "IF agreement is low THEN reliability is low (weight 0.6)",
+      "weight": 0.6
+    },
+    {
+      "branch": "emoji",
+      "group": "confidence",
+      "rule": "IF confidence is high THEN reliability is high",
+      "weight": 1.0
+    },
+    {
+      "branch": "emoji",
+      "group": "confidence",
+      "rule": "IF confidence is medium THEN reliability is medium",
+      "weight": 1.0
+    },
+    {
+      "branch": "emoji",
+      "group": "confidence",
+      "rule": "IF confidence is low THEN reliability is low",
+      "weight": 1.0
+    },
+    {
+      "branch": "emoji",
+      "group": "uncertainty",
+      "rule": "IF polarity is strong AND consistency is high AND coverage is high THEN reliability is high",
+      "weight": 1.0
+    },
+    {
+      "branch": "emoji",
+      "group": "uncertainty",
+      "rule": "IF evidence is high AND consistency is high THEN reliability is high (weight 0.7)",
+      "weight": 0.7
+    },
+    {
+      "branch": "emoji",
+      "group": "uncertainty",
+      "rule": "IF polarity is moderate THEN reliability is medium",
+      "weight": 1.0
+    },
+    {
+      "branch": "emoji",
+      "group": "uncertainty",
+      "rule": "IF evidence is medium THEN reliability is medium (weight 0.5)",
+      "weight": 0.5
+    },
+    {
+      "branch": "emoji",
+      "group": "uncertainty",
+      "rule": "IF polarity is weak THEN reliability is low",
+      "weight": 1.0
+    },
+    {
+      "branch": "emoji",
+      "group": "uncertainty",
+      "rule": "IF coverage is low THEN reliability is low",
+      "weight": 1.0
+    },
+    {
+      "branch": "emoji",
+      "group": "uncertainty",
+      "rule": "IF consistency is low THEN reliability is low",
+      "weight": 1.0
+    },
+    {
+      "branch": "emoji",
+      "group": "agreement",
+      "rule": "IF agreement is high THEN reliability is high (weight 0.6)",
+      "weight": 0.6
+    },
+    {
+      "branch": "emoji",
+      "group": "agreement",
+      "rule": "IF agreement is low THEN reliability is low (weight 0.6)",
+      "weight": 0.6
+    }
+  ]
+}

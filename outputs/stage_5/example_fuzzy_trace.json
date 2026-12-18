@@ -1,0 +1,62 @@
+{
+  "sample_id": "validation_001707",
+  "reliability": 0.4808519675081906,
+  "inputs": {
+    "certainty": 0.4364011858223189,
+    "confidence": 0.5508499,
+    "margin": 0.40251170000000003
+  },
+  "memberships": {
+    "certainty:low": 0.05439525671072443,
+    "certainty:medium": 0.788003952741063,
+    "certainty:high": 0.0,
+    "confidence:low": 0.0,
+    "confidence:medium": 0.8305003333333334,
+    "confidence:high": 0.003399599999999836,
+    "margin:small": 0.0,
+    "margin:medium": 0.8100468000000001,
+    "margin:large": 0.0
+  },
+  "rules": [
+    {
+      "rule": "IF confidence is high THEN reliability is high",
+      "group": "confidence",
+      "firing_strength": 0.003399599999999836
+    },
+    {
+      "rule": "IF confidence is medium THEN reliability is medium",
+      "group": "confidence",
+      "firing_strength": 0.8305003333333334
+    },
+    {
+      "rule": "IF confidence is low THEN reliability is low",
+      "group": "confidence",
+      "firing_strength": 0.0
+    },
+    {
+      "rule": "IF certainty is high AND margin is large THEN reliability is high",
+      "group": "uncertainty",
+      "firing_strength": 0.0
+    },
+    {
+      "rule": "IF certainty is medium THEN reliability is medium",
+      "group": "uncertainty",
+      "firing_strength": 0.788003952741063
+    },
+    {
+      "rule": "IF margin is medium THEN reliability is medium",
+      "group": "uncertainty",
+      "firing_strength": 0.8100468000000001
+    },
+    {
+      "rule": "IF certainty is low THEN reliability is low",
+      "group": "uncertainty",
+      "firing_strength": 0.05439525671072443
+    },
+    {
+      "rule": "IF margin is small THEN reliability is low",
+      "group": "uncertainty",
+      "firing_strength": 0.0
+    }
+  ]
+}

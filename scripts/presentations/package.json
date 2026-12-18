@@ -1,0 +1,8 @@
+{
+  "name": "daaf-presentations",
+  "private": true,
+  "description": "Builds presentations/DAAF_Stage_N.pptx from scripts/presentations/content.json",
+  "dependencies": {
+    "pptxgenjs": "^3.12.0"
+  }
+}

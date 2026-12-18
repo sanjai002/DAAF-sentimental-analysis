@@ -1,0 +1,6 @@
+[2026-12-16 18:16:57] training distilbert_v2 (lr 3e-5, max 5 epochs, sqrt class weights)
+[2026-12-16 23:44:28] training done; comparing on validation
+current:  val acc 0.7495  val macro F1 0.7333  (epoch 3)
+v2:       val acc 0.7455  val macro F1 0.7324  (epoch 2)
+DECISION: keep current model (v2 is not better on both validation accuracy and macro F1)
+[2026-12-16 23:44:28] kept current model; nothing else to run. ALL DONE

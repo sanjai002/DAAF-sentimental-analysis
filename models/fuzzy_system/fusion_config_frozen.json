@@ -1,0 +1,65 @@
+{
+  "method": "fuzzy_daaf",
+  "branches": [
+    "vader",
+    "distilbert",
+    "emoji"
+  ],
+  "class_order": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "weighting_formula": "w_i = a_i * prior_i * r_i^gamma / sum_j(a_j * prior_j * r_j^gamma + epsilon); a_i = branch availability (0/1)",
+  "epsilon": 1e-09,
+  "negligible_reliability_threshold": 1e-06,
+  "fallback": "equal_weights_over_available_branches",
+  "fuzzy_variant": "with_agreement",
+  "branch_priors": {
+    "vader": 0.5,
+    "distilbert": 1.0,
+    "emoji": 1.0
+  },
+  "reliability_exponent": 0.5,
+  "tuning": {
+    "data_split": "validation",
+    "metric": "macro_f1",
+    "fuzzy_variants": [
+      "confidence_only",
+      "confidence_uncertainty",
+      "with_agreement"
+    ],
+    "reliability_exponents": [
+      0.5,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "prior_grid": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "fixed_weight_grid_step": 0.05
+  },
+  "frozen": true,
+  "selection": {
+    "selected_on": "validation macro F1",
+    "validation_macro_f1": 0.732147251818533,
+    "validation_accuracy": 0.748,
+    "fixed_weight_baseline": {
+      "w_vader": 0.03333333333333333,
+      "w_distilbert": 0.6333333333333333,
+      "w_emoji": 0.3333333333333333
+    },
+    "confidence_baseline": {
+      "reliability_exponent": 2.0,
+      "prior_vader": 0.25
+    },
+    "emoji_prior_note": "emoji prior fixed a priori at 1.0: validation contains no emoji evidence",
+    "frozen_before_test_evaluation": true
+  }
+}

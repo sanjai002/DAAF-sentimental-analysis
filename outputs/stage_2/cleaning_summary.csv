@@ -1,0 +1,4 @@
+split,records_in,records_out,records_removed,texts_changed_by_cleaning,empty_after_cleaning,emoji_lists_preserved_pct
+train,45615,45615,0,10826,0,100.0
+validation,2000,2000,0,457,0,100.0
+test,12284,12284,0,983,0,100.0

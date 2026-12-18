@@ -1,0 +1,12 @@
+variant,branch,n,mean_reliability,accuracy,auroc_vs_correctness
+confidence_only,vader,2000,0.4004135936001718,0.5965,0.650474006259147
+confidence_only,distilbert,2000,0.6959406272741442,0.7495,0.6905202270575594
+confidence_only,emoji,0,,,
+confidence_uncertainty,vader,2000,0.4191434519658956,0.5965,0.6123483642187855
+confidence_uncertainty,distilbert,2000,0.6438461710141866,0.7495,0.7178524871537778
+confidence_uncertainty,emoji,0,,,
+with_agreement,vader,2000,0.46676031961873027,0.5965,0.7354424975928354
+with_agreement,distilbert,2000,0.6163075490791575,0.7495,0.7098571369602356
+with_agreement,emoji,0,,,
+confidence (no fuzzy),vader,2000,0.39453216400010577,0.5965,0.6505280181479947
+confidence (no fuzzy),distilbert,2000,0.74063892254491,0.7495,0.7231953704332496

@@ -1,0 +1,10 @@
+split,branch_input,reference_rows,branch_rows,common_ids,missing_ids,extra_ids,label_matches,split_matches,same_row_order,aligned
+train,vader,45615,45615,45615,0,0,45615,45615.0,True,True
+train,distilbert,45615,45615,45615,0,0,45615,,True,True
+train,emoji,45615,45615,45615,0,0,45615,45615.0,True,True
+validation,vader,2000,2000,2000,0,0,2000,2000.0,True,True
+validation,distilbert,2000,2000,2000,0,0,2000,,True,True
+validation,emoji,2000,2000,2000,0,0,2000,2000.0,True,True
+test,vader,12284,12284,12284,0,0,12284,12284.0,True,True
+test,distilbert,12284,12284,12284,0,0,12284,,True,True
+test,emoji,12284,12284,12284,0,0,12284,12284.0,True,True

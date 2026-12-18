@@ -1,0 +1,64 @@
+{
+  "best_epoch": 2,
+  "best_validation_macro_f1": 0.7323609516839283,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7270737847411083,
+      "validation_loss": 0.6336942315101624,
+      "validation_accuracy": 0.7195,
+      "validation_macro_f1": 0.705614492750822,
+      "validation_weighted_f1": 0.7224443797069852,
+      "train_seconds": 7094.577757306,
+      "learning_rate_end": 2.5528867671192006e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5209031656039829,
+      "validation_loss": 0.6336140632629395,
+      "validation_accuracy": 0.7455,
+      "validation_macro_f1": 0.7323609516839283,
+      "validation_weighted_f1": 0.7473173156839545,
+      "train_seconds": 5817.120262411001,
+      "learning_rate_end": 1.9146650753394e-05
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.35938179051616037,
+      "validation_loss": 0.741287350654602,
+      "validation_accuracy": 0.7335,
+      "validation_macro_f1": 0.7214122135189993,
+      "validation_weighted_f1": 0.7338302825818553,
+      "train_seconds": 6244.623700401004,
+      "learning_rate_end": 1.2764433835596003e-05
+    }
+  ],
+  "total_seconds": 19592.519388646004,
+  "device": "cpu",
+  "config": {
+    "model_name": "distilbert-base-uncased",
+    "max_length": 128,
+    "batch_size": 32,
+    "eval_batch_size": 128,
+    "num_labels": 3,
+    "padding": "max_length",
+    "truncation": true,
+    "optimizer": "AdamW",
+    "learning_rate": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "max_epochs": 5,
+    "early_stopping_metric": "validation_macro_f1",
+    "early_stopping_patience": 1,
+    "gradient_clip_norm": 1.0,
+    "loss": "CrossEntropyLoss",
+    "random_seed": 42,
+    "dynamic_batch_trimming": true,
+    "cpu_threads": 4,
+    "reuse_existing_checkpoint": true,
+    "checkpoint_every_steps": 200,
+    "group_by_length": true,
+    "max_epochs_note": "Specification default is 5. Set to 3 for the executed CPU-only run (AMD Ryzen 5 3500U, ~1.8 h/epoch); early stopping on validation macro F1 remains active. Use 5 on a GPU.",
+    "class_weights": "sqrt"
+  }
+}

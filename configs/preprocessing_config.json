@@ -1,0 +1,30 @@
+{
+  "stage_1": {
+    "url_pattern": "(?:https?://|www\\.)[A-Za-z0-9\\-._~:/?\\[\\]@!$&'()*+,;=%]*[A-Za-z0-9/_\\-=%~]",
+    "url_replacement": "http",
+    "mention_pattern": "(?<![\\w@])@\\w+",
+    "mention_replacement": "@user",
+    "lowercase": false,
+    "remove_emojis": false,
+    "remove_hashtags": false,
+    "remove_punctuation": false,
+    "stemming": false,
+    "lemmatization": false,
+    "remove_stopwords": false
+  },
+  "stage_2": {
+    "decode_html_entities": true,
+    "html_entity_decode_passes": 2,
+    "decode_literal_unicode_escapes": true,
+    "unescape_escaped_quotes": true,
+    "remove_html_tags": true,
+    "html_tag_pattern": "</?[A-Za-z][A-Za-z0-9]*(?:\\s[^<>]*)?/?>",
+    "unicode_normalization_form": "NFC",
+    "remove_invisible_characters": true,
+    "preserve_emoji_zwj": true,
+    "remove_control_characters": true,
+    "normalize_whitespace": true,
+    "drop_exact_duplicate_training_records": false,
+    "drop_empty_after_cleaning": false
+  }
+}

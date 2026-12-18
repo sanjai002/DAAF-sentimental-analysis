@@ -1,0 +1,10 @@
+split,sentiment,count,percentage
+test,Negative,3972,32.33474438293715
+test,Neutral,5937,48.331162487788994
+test,Positive,2375,19.334093129273853
+train,Negative,7093,15.549709525375425
+train,Neutral,20673,45.320618217691546
+train,Positive,17849,39.12967225693303
+validation,Negative,312,15.6
+validation,Neutral,869,43.45
+validation,Positive,819,40.95

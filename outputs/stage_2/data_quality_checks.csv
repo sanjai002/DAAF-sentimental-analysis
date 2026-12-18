@@ -1,0 +1,7 @@
+split,records,missing_text,empty_text,missing_label,invalid_label,duplicate_text_records,duplicate_text_label_records,texts_with_conflicting_labels,literal_unicode_escapes,escaped_quotes,html_entities,html_tags,control_or_invisible_chars,possible_mojibake,wrapped_in_quotes,stage
+train,45615,0,0,0,0,29,26,3,5111,710,1925,10,0,0,6350,before_cleaning
+validation,2000,0,0,0,0,0,0,0,206,27,88,1,0,0,260,before_cleaning
+test,12284,0,0,0,0,0,0,0,0,0,10,3,3,0,19,before_cleaning
+train,45615,0,0,0,0,29,26,3,0,0,2,0,0,0,6350,after_cleaning
+validation,2000,0,0,0,0,0,0,0,0,0,0,0,0,0,260,after_cleaning
+test,12284,0,0,0,0,1,0,1,0,0,0,0,2,0,19,after_cleaning

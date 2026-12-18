@@ -1,0 +1,77 @@
+{
+  "vader": {
+    "positive_threshold": 0.05,
+    "negative_threshold": -0.05,
+    "probability_mapper": {
+      "type": "multinomial_logistic_regression",
+      "features": [
+        "vader_positive",
+        "vader_negative",
+        "vader_neutral",
+        "vader_compound",
+        "abs_compound",
+        "compound_squared"
+      ],
+      "C": 1.0,
+      "max_iter": 2000,
+      "class_weight": null
+    }
+  },
+  "distilbert": {
+    "model_name": "distilbert-base-uncased",
+    "max_length": 128,
+    "batch_size": 32,
+    "eval_batch_size": 128,
+    "num_labels": 3,
+    "padding": "max_length",
+    "truncation": true,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "max_epochs": 3,
+    "early_stopping_metric": "validation_macro_f1",
+    "early_stopping_patience": 1,
+    "gradient_clip_norm": 1.0,
+    "loss": "CrossEntropyLoss",
+    "random_seed": 42,
+    "dynamic_batch_trimming": true,
+    "cpu_threads": 4,
+    "reuse_existing_checkpoint": true,
+    "checkpoint_every_steps": 200,
+    "group_by_length": true,
+    "max_epochs_note": "Specification default is 5. Set to 3 for the executed CPU-only run (AMD Ryzen 5 3500U, ~1.8 h/epoch); early stopping on validation macro F1 remains active. Use 5 on a GPU."
+  },
+  "emoji_classifier": {
+    "candidates": {
+      "logistic_regression": {
+        "C": [
+          0.25,
+          1.0,
+          4.0
+        ],
+        "max_iter": 3000
+      },
+      "random_forest": {
+        "n_estimators": [
+          300
+        ],
+        "min_samples_leaf": [
+          2
+        ]
+      },
+      "gradient_boosting": {
+        "n_estimators": [
+          200
+        ],
+        "learning_rate": [
+          0.05
+        ],
+        "max_depth": [
+          3
+        ]
+      }
+    },
+    "selection_metric": "validation_macro_f1"
+  }
+}

@@ -1,0 +1,709 @@
+{
+  "stage": 2,
+  "cleaning_rules": {
+    "decode_html_entities": true,
+    "html_entity_decode_passes": 2,
+    "decode_literal_unicode_escapes": true,
+    "unescape_escaped_quotes": true,
+    "remove_html_tags": true,
+    "html_tag_pattern": "</?[A-Za-z][A-Za-z0-9]*(?:\\s[^<>]*)?/?>",
+    "unicode_normalization_form": "NFC",
+    "remove_invisible_characters": true,
+    "preserve_emoji_zwj": true,
+    "remove_control_characters": true,
+    "normalize_whitespace": true,
+    "drop_exact_duplicate_training_records": false,
+    "drop_empty_after_cleaning": false
+  },
+  "records_removed": 0,
+  "removed_sample_ids": [],
+  "split_sizes": {
+    "train": 45615,
+    "validation": 2000,
+    "test": 12284
+  },
+  "label_distribution": [
+    {
+      "split": "test",
+      "sentiment": "Negative",
+      "count": 3972,
+      "percentage": 32.33474438293715
+    },
+    {
+      "split": "test",
+      "sentiment": "Neutral",
+      "count": 5937,
+      "percentage": 48.331162487788994
+    },
+    {
+      "split": "test",
+      "sentiment": "Positive",
+      "count": 2375,
+      "percentage": 19.334093129273853
+    },
+    {
+      "split": "train",
+      "sentiment": "Negative",
+      "count": 7093,
+      "percentage": 15.549709525375425
+    },
+    {
+      "split": "train",
+      "sentiment": "Neutral",
+      "count": 20673,
+      "percentage": 45.320618217691546
+    },
+    {
+      "split": "train",
+      "sentiment": "Positive",
+      "count": 17849,
+      "percentage": 39.12967225693303
+    },
+    {
+      "split": "validation",
+      "sentiment": "Negative",
+      "count": 312,
+      "percentage": 15.6
+    },
+    {
+      "split": "validation",
+      "sentiment": "Neutral",
+      "count": 869,
+      "percentage": 43.45
+    },
+    {
+      "split": "validation",
+      "sentiment": "Positive",
+      "count": 819,
+      "percentage": 40.95
+    }
+  ],
+  "quality_before": [
+    {
+      "split": "train",
+      "records": 45615,
+      "missing_text": 0,
+      "empty_text": 0,
+      "missing_label": 0,
+      "invalid_label": 0,
+      "duplicate_text_records": 29,
+      "duplicate_text_label_records": 26,
+      "texts_with_conflicting_labels": 3,
+      "literal_unicode_escapes": 5111,
+      "escaped_quotes": 710,
+      "html_entities": 1925,
+      "html_tags": 10,
+      "control_or_invisible_chars": 0,
+      "possible_mojibake": 0,
+      "wrapped_in_quotes": 6350
+    },
+    {
+      "split": "validation",
+      "records": 2000,
+      "missing_text": 0,
+      "empty_text": 0,
+      "missing_label": 0,
+      "invalid_label": 0,
+      "duplicate_text_records": 0,
+      "duplicate_text_label_records": 0,
+      "texts_with_conflicting_labels": 0,
+      "literal_unicode_escapes": 206,
+      "escaped_quotes": 27,
+      "html_entities": 88,
+      "html_tags": 1,
+      "control_or_invisible_chars": 0,
+      "possible_mojibake": 0,
+      "wrapped_in_quotes": 260
+    },
+    {
+      "split": "test",
+      "records": 12284,
+      "missing_text": 0,
+      "empty_text": 0,
+      "missing_label": 0,
+      "invalid_label": 0,
+      "duplicate_text_records": 0,
+      "duplicate_text_label_records": 0,
+      "texts_with_conflicting_labels": 0,
+      "literal_unicode_escapes": 0,
+      "escaped_quotes": 0,
+      "html_entities": 10,
+      "html_tags": 3,
+      "control_or_invisible_chars": 3,
+      "possible_mojibake": 0,
+      "wrapped_in_quotes": 19
+    }
+  ],
+  "duplicates": [
+    {
+      "split": "train",
+      "records": 45615,
+      "records_in_duplicate_groups": 54,
+      "duplicate_groups": 25,
+      "redundant_copies": 29,
+      "exact_text_label_redundant_copies": 26,
+      "groups_with_conflicting_labels": 3,
+      "records_with_conflicting_labels": 6
+    },
+    {
+      "split": "validation",
+      "records": 2000,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "redundant_copies": 0,
+      "exact_text_label_redundant_copies": 0,
+      "groups_with_conflicting_labels": 0,
+      "records_with_conflicting_labels": 0
+    },
+    {
+      "split": "test",
+      "records": 12284,
+      "records_in_duplicate_groups": 2,
+      "duplicate_groups": 1,
+      "redundant_copies": 1,
+      "exact_text_label_redundant_copies": 0,
+      "groups_with_conflicting_labels": 1,
+      "records_with_conflicting_labels": 2
+    }
+  ],
+  "cross_split_overlap": [
+    {
+      "split_a": "train",
+      "split_b": "validation",
+      "text_column": "clean_text",
+      "shared_unique_texts": 0,
+      "rows_in_a": 0,
+      "rows_in_b": 0,
+      "shared_texts_with_conflicting_labels": 0
+    },
+    {
+      "split_a": "train",
+      "split_b": "test",
+      "text_column": "clean_text",
+      "shared_unique_texts": 0,
+      "rows_in_a": 0,
+      "rows_in_b": 0,
+      "shared_texts_with_conflicting_labels": 0
+    },
+    {
+      "split_a": "validation",
+      "split_b": "test",
+      "text_column": "clean_text",
+      "shared_unique_texts": 0,
+      "rows_in_a": 0,
+      "rows_in_b": 0,
+      "shared_texts_with_conflicting_labels": 0
+    }
+  ],
+  "emoji_share_pct": [
+    {
+      "split": "test",
+      "sentiment": "Negative",
+      "pct_with_emoji": 4.707955689828801
+    },
+    {
+      "split": "test",
+      "sentiment": "Neutral",
+      "pct_with_emoji": 4.497220818595251
+    },
+    {
+      "split": "test",
+      "sentiment": "Positive",
+      "pct_with_emoji": 14.947368421052632
+    },
+    {
+      "split": "train",
+      "sentiment": "Negative",
+      "pct_with_emoji": 0.0
+    },
+    {
+      "split": "train",
+      "sentiment": "Neutral",
+      "pct_with_emoji": 0.0
+    },
+    {
+      "split": "train",
+      "sentiment": "Positive",
+      "pct_with_emoji": 0.0
+    },
+    {
+      "split": "validation",
+      "sentiment": "Negative",
+      "pct_with_emoji": 0.0
+    },
+    {
+      "split": "validation",
+      "sentiment": "Neutral",
+      "pct_with_emoji": 0.0
+    },
+    {
+      "split": "validation",
+      "sentiment": "Positive",
+      "pct_with_emoji": 0.0
+    }
+  ],
+  "top_emojis": [],
+  "top_hashtags": [
+    {
+      "hashtag": "#raw",
+      "count": 157
+    },
+    {
+      "hashtag": "#mtvstars",
+      "count": 91
+    },
+    {
+      "hashtag": "#summerslam",
+      "count": 85
+    },
+    {
+      "hashtag": "#trndnl",
+      "count": 78
+    },
+    {
+      "hashtag": "#news",
+      "count": 77
+    },
+    {
+      "hashtag": "#wwe",
+      "count": 77
+    },
+    {
+      "hashtag": "#usopen",
+      "count": 71
+    },
+    {
+      "hashtag": "#bluejays",
+      "count": 68
+    },
+    {
+      "hashtag": "#1",
+      "count": 62
+    },
+    {
+      "hashtag": "#cubs",
+      "count": 57
+    },
+    {
+      "hashtag": "#mets",
+      "count": 57
+    },
+    {
+      "hashtag": "#mlb",
+      "count": 55
+    },
+    {
+      "hashtag": "#theopen",
+      "count": 45
+    },
+    {
+      "hashtag": "#bb17",
+      "count": 41
+    },
+    {
+      "hashtag": "#nfl",
+      "count": 41
+    },
+    {
+      "hashtag": "#mufc",
+      "count": 38
+    },
+    {
+      "hashtag": "#brewers",
+      "count": 36
+    },
+    {
+      "hashtag": "#tcot",
+      "count": 34
+    },
+    {
+      "hashtag": "#vmas",
+      "count": 33
+    },
+    {
+      "hashtag": "#gopdebate",
+      "count": 32
+    }
+  ],
+  "top_words": [
+    {
+      "word": "tomorrow",
+      "count": 7256
+    },
+    {
+      "word": "th",
+      "count": 5890
+    },
+    {
+      "word": "just",
+      "count": 3933
+    },
+    {
+      "word": "day",
+      "count": 3861
+    },
+    {
+      "word": "st",
+      "count": 3141
+    },
+    {
+      "word": "going",
+      "count": 3033
+    },
+    {
+      "word": "night",
+      "count": 2971
+    },
+    {
+      "word": "friday",
+      "count": 2723
+    },
+    {
+      "word": "sunday",
+      "count": 2587
+    },
+    {
+      "word": "like",
+      "count": 2494
+    },
+    {
+      "word": "time",
+      "count": 2446
+    },
+    {
+      "word": "i'm",
+      "count": 2221
+    },
+    {
+      "word": "saturday",
+      "count": 2140
+    },
+    {
+      "word": "nd",
+      "count": 2035
+    },
+    {
+      "word": "it's",
+      "count": 1880
+    },
+    {
+      "word": "new",
+      "count": 1862
+    },
+    {
+      "word": "game",
+      "count": 1794
+    },
+    {
+      "word": "monday",
+      "count": 1739
+    },
+    {
+      "word": "rd",
+      "count": 1707
+    },
+    {
+      "word": "today",
+      "count": 1541
+    },
+    {
+      "word": "good",
+      "count": 1538
+    },
+    {
+      "word": "tonight",
+      "count": 1399
+    },
+    {
+      "word": "know",
+      "count": 1399
+    },
+    {
+      "word": "want",
+      "count": 1372
+    },
+    {
+      "word": "thursday",
+      "count": 1333
+    }
+  ],
+  "class_specific_words": [
+    {
+      "sentiment": "Negative",
+      "word": "sucks",
+      "log_odds_vs_rest": 2.9551483278465236,
+      "count": 39
+    },
+    {
+      "sentiment": "Negative",
+      "word": "stupid",
+      "log_odds_vs_rest": 2.9093799093909416,
+      "count": 65
+    },
+    {
+      "sentiment": "Negative",
+      "word": "worst",
+      "log_odds_vs_rest": 2.791763972072319,
+      "count": 104
+    },
+    {
+      "sentiment": "Negative",
+      "word": "terrible",
+      "log_odds_vs_rest": 2.688668463045345,
+      "count": 38
+    },
+    {
+      "sentiment": "Negative",
+      "word": "worse",
+      "log_odds_vs_rest": 2.665612686745419,
+      "count": 48
+    },
+    {
+      "sentiment": "Negative",
+      "word": "manslaughter",
+      "log_odds_vs_rest": 2.567031858072972,
+      "count": 36
+    },
+    {
+      "sentiment": "Negative",
+      "word": "fuck",
+      "log_odds_vs_rest": 2.421473271308189,
+      "count": 176
+    },
+    {
+      "sentiment": "Negative",
+      "word": "killing",
+      "log_odds_vs_rest": 2.2750732288539295,
+      "count": 34
+    },
+    {
+      "sentiment": "Negative",
+      "word": "cancelled",
+      "log_odds_vs_rest": 2.266339548885175,
+      "count": 41
+    },
+    {
+      "sentiment": "Negative",
+      "word": "bloody",
+      "log_odds_vs_rest": 2.203160647263644,
+      "count": 47
+    },
+    {
+      "sentiment": "Negative",
+      "word": "hate",
+      "log_odds_vs_rest": 2.1099031537770605,
+      "count": 113
+    },
+    {
+      "sentiment": "Negative",
+      "word": "fucking",
+      "log_odds_vs_rest": 2.0509371216269683,
+      "count": 105
+    },
+    {
+      "sentiment": "Negative",
+      "word": "sad",
+      "log_odds_vs_rest": 2.022104112776276,
+      "count": 112
+    },
+    {
+      "sentiment": "Negative",
+      "word": "killed",
+      "log_odds_vs_rest": 1.9826178776494912,
+      "count": 65
+    },
+    {
+      "sentiment": "Negative",
+      "word": "isis",
+      "log_odds_vs_rest": 1.9708944139534328,
+      "count": 52
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "mariners",
+      "log_odds_vs_rest": 1.8092382735689583,
+      "count": 34
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "gea",
+      "log_odds_vs_rest": 1.7579449791814064,
+      "count": 56
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "exclusive",
+      "log_odds_vs_rest": 1.5860947222547477,
+      "count": 31
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "trndnl",
+      "log_odds_vs_rest": 1.5097217434701733,
+      "count": 62
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "trends",
+      "log_odds_vs_rest": 1.4990833452651184,
+      "count": 32
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "deadline",
+      "log_odds_vs_rest": 1.4907845424504238,
+      "count": 39
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "bid",
+      "log_odds_vs_rest": 1.4415134934436402,
+      "count": 44
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "delhi",
+      "log_odds_vs_rest": 1.4319440424274905,
+      "count": 47
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "preview",
+      "log_odds_vs_rest": 1.409638284913191,
+      "count": 56
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "appeared",
+      "log_odds_vs_rest": 1.4037731654607928,
+      "count": 39
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "gucci",
+      "log_odds_vs_rest": 1.3725206219566886,
+      "count": 209
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "lineup",
+      "log_odds_vs_rest": 1.3312024726259573,
+      "count": 61
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "brewers",
+      "log_odds_vs_rest": 1.2984126498029678,
+      "count": 44
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "oliseh",
+      "log_odds_vs_rest": 1.298412649802967,
+      "count": 107
+    },
+    {
+      "sentiment": "Neutral",
+      "word": "bags",
+      "log_odds_vs_rest": 1.298412649802966,
+      "count": 38
+    },
+    {
+      "sentiment": "Positive",
+      "word": "amazing",
+      "log_odds_vs_rest": 3.3647102918406633,
+      "count": 240
+    },
+    {
+      "sentiment": "Positive",
+      "word": "congrats",
+      "log_odds_vs_rest": 3.1120909223935005,
+      "count": 71
+    },
+    {
+      "sentiment": "Positive",
+      "word": "excited",
+      "log_odds_vs_rest": 3.0305740647215105,
+      "count": 437
+    },
+    {
+      "sentiment": "Positive",
+      "word": "awesome",
+      "log_odds_vs_rest": 2.8795075308186577,
+      "count": 193
+    },
+    {
+      "sentiment": "Positive",
+      "word": "blessed",
+      "log_odds_vs_rest": 2.819768470385217,
+      "count": 42
+    },
+    {
+      "sentiment": "Positive",
+      "word": "congratulations",
+      "log_odds_vs_rest": 2.7474478088055907,
+      "count": 39
+    },
+    {
+      "sentiment": "Positive",
+      "word": "exciting",
+      "log_odds_vs_rest": 2.73064069048921,
+      "count": 58
+    },
+    {
+      "sentiment": "Positive",
+      "word": "happy",
+      "log_odds_vs_rest": 2.6590368514615372,
+      "count": 832
+    },
+    {
+      "sentiment": "Positive",
+      "word": "fantastic",
+      "log_odds_vs_rest": 2.5932971289783318,
+      "count": 59
+    },
+    {
+      "sentiment": "Positive",
+      "word": "brilliant",
+      "log_odds_vs_rest": 2.524304257491382,
+      "count": 71
+    },
+    {
+      "sentiment": "Positive",
+      "word": "enjoyed",
+      "log_odds_vs_rest": 2.52430425749138,
+      "count": 55
+    },
+    {
+      "sentiment": "Positive",
+      "word": "lovely",
+      "log_odds_vs_rest": 2.331932364843925,
+      "count": 65
+    },
+    {
+      "sentiment": "Positive",
+      "word": "excellent",
+      "log_odds_vs_rest": 2.3166648927131366,
+      "count": 38
+    },
+    {
+      "sentiment": "Positive",
+      "word": "loved",
+      "log_odds_vs_rest": 2.2944417559284256,
+      "count": 88
+    },
+    {
+      "sentiment": "Positive",
+      "word": "proud",
+      "log_odds_vs_rest": 2.2844782062172353,
+      "count": 106
+    }
+  ],
+  "charts": [
+    "01_split_and_class_distribution.png",
+    "02_text_length_distributions.png",
+    "03_vocabulary.png",
+    "04_emoji_and_hashtag_frequency.png",
+    "05_missing_duplicates_overlap.png"
+  ]
+}

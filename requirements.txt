@@ -1,0 +1,31 @@
+# Sentiment Analysis Using DAAF - pinned, tested together on Python 3.11 (Linux, CPU).
+# CPU-only PyTorch (smaller download):
+#   python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# For CUDA, install the matching torch build from https://pytorch.org first, then this file.
+# scikit-fuzzy is optional (the project ships its own tested NumPy Mamdani engine); kept for reference/comparison.
+
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+datasets==5.2.0
+huggingface_hub==2.7.0
+transformers==5.27.1
+torch==2.15.0
+nltk==3.10.4
+emoji==2.16.0
+jupyterlab==4.7.0
+ipykernel==7.4.0
+nbformat==5.11.1
+nbconvert==7.18.0
+tqdm==4.70.1
+joblib==1.6.0
+streamlit==1.68.0
+altair==6.4.0
+pytest==9.2.0
+python-pptx==1.0.2
+psutil==7.2.2
+scikit-fuzzy==0.5.0
+-e .

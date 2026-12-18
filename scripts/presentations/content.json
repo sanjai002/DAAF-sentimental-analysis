@@ -1,0 +1,216 @@
+{
+ "out_dir": "/mnt/NewVolume/projects/academic works/tweet eval based sentiment analysis/presentations",
+ "decks": [
+  {
+   "file": "DAAF_Stage_1.pptx",
+   "short": "Stage 1",
+   "title": "DAAF Stage 1 — Tweet Text Preprocessing",
+   "slides": [
+    {
+     "type": "title",
+     "section": "Overview",
+     "kicker": "DAAF STAGE 1 OF 6",
+     "title": "Tweet Text Preprocessing",
+     "subtitle": "Sentiment Analysis Using DAAF — Dynamic Adaptive Aggregation Fusion\nLoading TweetEval, assigning stable IDs and normalising URLs and mentions"
+    },
+    {
+     "type": "architecture",
+     "title": "Project overview: three engines fused by reliability",
+     "note": "Stage 1 prepares the text every engine receives. The same preprocessing function runs in the notebooks and in the web app."
+    },
+    {
+     "type": "stats",
+     "section": "Dataset",
+     "title": "Official TweetEval sentiment dataset",
+     "stats": [
+      {
+       "value": "45,615",
+       "label": "train tweets"
+      },
+      {
+       "value": "2,000",
+       "label": "validation tweets"
+      },
+      {
+       "value": "12,284",
+       "label": "test tweets"
+      },
+      {
+       "value": "59,899",
+       "label": "total (matches reference)"
+      }
+     ],
+     "bullets": [
+      "Source: load_dataset(\"cardiffnlp/tweet_eval\", \"sentiment\") — Hugging Face Hub",
+      "Revision (Hub commit): b3a375baf0f4…; cached in data/raw/ to avoid repeated downloads",
+      "Labels: 0 Negative · 1 Neutral · 2 Positive — this order is used by every engine and the frontend",
+      "Stable IDs such as train_000001 follow each record through all six stages"
+     ]
+    },
+    {
+     "type": "flow",
+     "section": "Preprocessing",
+     "title": "Stage 1 pipeline",
+     "steps": [
+      {
+       "head": "Load splits",
+       "text": "Official train / validation / test splits; label names verified against the expected class order."
+      },
+      {
+       "head": "Assign IDs",
+       "text": "<split>_<6-digit index>, unique across the whole dataset."
+      },
+      {
+       "head": "URLs → http",
+       "text": "URL-legal characters only, so emojis, hashtags and !!! glued to a link survive."
+      },
+      {
+       "head": "Mentions → @user",
+       "text": "@john → @user; e-mail addresses are left alone."
+      },
+      {
+       "head": "Validate & save",
+       "text": "Counts, IDs, labels, splits, emoji and hashtag preservation checked on every record."
+      }
+     ],
+     "bullets": [
+      "Not applied: lower-casing, stemming, lemmatisation, stop-word or punctuation removal — they destroy sentiment cues",
+      "Original text is kept next to the processed text for auditing"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Before and after: real examples",
+     "left": {
+      "head": "Original",
+      "code": [
+       "@john I LOVE this!!! 😍 https://t.co/xyz",
+       "@john I LOVE this!!! 😍 https://t.co/xyz",
+       "\"\\\"\"\"\"@DKudlacek: Whos going to the millard north game tomorrow??\\\"\"\"\" Who do they playy ?\"",
+       "\"\\\"\"\"\"@StaySchemin_RNS: Who all going to the Berkmar game tomorrow?\\\"\"\"\" Meeee\"",
+       ".@http://pinurl.co/MakeMoneyWithGooglejr may make Barca return against Malaga: Coach"
+      ]
+     },
+     "right": {
+      "head": "Processed",
+      "code": [
+       "@user I LOVE this!!! 😍 http",
+       "@user I LOVE this!!! 😍 http",
+       "\"\\\"\"\"\"@user: Whos going to the millard north game tomorrow??\\\"\"\"\" Who do they playy ?\"",
+       "\"\\\"\"\"\"@user: Who all going to the Berkmar game tomorrow?\\\"\"\"\" Meeee\"",
+       ".@user may make Barca return against Malaga: Coach"
+      ]
+     },
+     "note": "First row is the reference example; the others are real changed records from the training split (preprocessing_examples.csv)."
+    },
+    {
+     "type": "table",
+     "title": "Transformation checks on every record",
+     "columns": [
+      "Split",
+      "Records",
+      "Changed",
+      "URLs → http",
+      "Mentions rewritten",
+      "With emoji",
+      "Emoji / hashtags / other text preserved",
+      "Removed"
+     ],
+     "rows": [
+      [
+       "train",
+       "45,615",
+       "394",
+       "95",
+       "307",
+       "0",
+       "100 % / 100 % / 100 %",
+       "0"
+      ],
+      [
+       "validation",
+       "2,000",
+       "21",
+       "5",
+       "16",
+       "0",
+       "100 % / 100 % / 100 %",
+       "0"
+      ],
+      [
+       "test",
+       "12,284",
+       "602",
+       "379",
+       "240",
+       "809",
+       "100 % / 100 % / 100 %",
+       "0"
+      ]
+     ],
+     "colW": [
+      1.45,
+      1.25,
+      1.3,
+      1.25,
+      1.5,
+      1.2,
+      2.85,
+      1.33
+     ],
+     "note": "Most handles were already anonymised to @user by TweetEval and are left as they are. Train and validation contain no emoji characters; only the 2017 test split does (Stages 2–3)."
+    },
+    {
+     "type": "table",
+     "section": "Outputs",
+     "title": "Stage 1 outputs (outputs/stage_1/)",
+     "columns": [
+      "File",
+      "Content"
+     ],
+     "rows": [
+      [
+       "train/validation/test_processed.csv",
+       "sample_id, split, original_text, processed_text, label"
+      ],
+      [
+       "preprocessing_summary.json",
+       "rules applied and per-split transformation counts"
+      ],
+      [
+       "dataset_manifest.json",
+       "repository, revision, counts, schema, environment versions"
+      ],
+      [
+       "preprocessing_examples.csv",
+       "before/after examples with change types"
+      ]
+     ],
+     "colW": [
+      4.6,
+      7.53
+     ]
+    },
+    {
+     "type": "closing",
+     "title": "Stage 1 — takeaways",
+     "items": [
+      {
+       "head": "Faithful data",
+       "text": "All 59,899 tweets kept with original text, label, split and a stable ID."
+      },
+      {
+       "head": "Minimal changes",
+       "text": "Only URLs and mentions are normalised; every sentiment cue is preserved."
+      },
+      {
+       "head": "Shared code",
+       "text": "daaf.preprocessing is reused by Stage 2, the inference module and the frontend."
+      }
+     ],
+     "footer": "Next → Stage 2: Unicode-safe cleaning and exploratory data analysis"
+    }
+   ]
+  }
+ ]
+}

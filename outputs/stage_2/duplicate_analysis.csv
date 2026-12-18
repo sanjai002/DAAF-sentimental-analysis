@@ -1,0 +1,4 @@
+split,records,records_in_duplicate_groups,duplicate_groups,redundant_copies,exact_text_label_redundant_copies,groups_with_conflicting_labels,records_with_conflicting_labels
+train,45615,54,25,29,26,3,6
+validation,2000,0,0,0,0,0,0
+test,12284,2,1,1,0,1,2

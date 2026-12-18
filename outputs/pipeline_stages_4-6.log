@@ -1,0 +1,17 @@
+[2026-12-16 10:52:00] waiting for DistilBERT training (pid 10708) to finish
+[2026-12-16 15:32:02] training complete: best epoch 3 val macro F1 0.7333
+[2026-12-16 15:32:02] executing DAAF_Stage_4_Individual_Branches
+[NbConvertApp] Converting notebook notebooks/DAAF_Stage_4_Individual_Branches.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 441062 bytes to notebooks/DAAF_Stage_4_Individual_Branches.ipynb
+[2026-12-16 16:40:52] executing DAAF_Stage_5_DAAF_Fusion
+[NbConvertApp] Converting notebook notebooks/DAAF_Stage_5_DAAF_Fusion.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 966633 bytes to notebooks/DAAF_Stage_5_DAAF_Fusion.ipynb
+[2026-12-16 16:44:51] executing DAAF_Stage_6_Evaluation_Integration
+[NbConvertApp] Converting notebook notebooks/DAAF_Stage_6_Evaluation_Integration.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 502523 bytes to notebooks/DAAF_Stage_6_Evaluation_Integration.ipynb
+[2026-12-16 16:58:16] writing docs/PERFORMANCE_REPORT.md
+Wrote docs/PERFORMANCE_REPORT.md
+[2026-12-16 16:58:18] ALL DONE

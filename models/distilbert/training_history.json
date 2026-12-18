@@ -1,0 +1,63 @@
+{
+  "best_epoch": 3,
+  "best_validation_macro_f1": 0.7332570146414706,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7028287422372155,
+      "validation_loss": 0.6231994032859802,
+      "validation_accuracy": 0.731,
+      "validation_macro_f1": 0.7042832856366692,
+      "validation_weighted_f1": 0.7296095626679086,
+      "train_seconds": 6237.322348783,
+      "learning_rate_end": 1.4181999005469918e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5298349680574423,
+      "validation_loss": 0.6195851564407349,
+      "validation_accuracy": 0.7415,
+      "validation_macro_f1": 0.726466745448764,
+      "validation_weighted_f1": 0.7424301069684252,
+      "train_seconds": 5805.787515365,
+      "learning_rate_end": 7.090999502734959e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4256054027122611,
+      "validation_loss": 0.6440593004226685,
+      "validation_accuracy": 0.7495,
+      "validation_macro_f1": 0.7332570146414706,
+      "validation_weighted_f1": 0.749515298560737,
+      "train_seconds": 6047.702989625999,
+      "learning_rate_end": 0.0
+    }
+  ],
+  "total_seconds": 18544.701563456998,
+  "device": "cpu",
+  "config": {
+    "model_name": "distilbert-base-uncased",
+    "max_length": 128,
+    "batch_size": 32,
+    "eval_batch_size": 128,
+    "num_labels": 3,
+    "padding": "max_length",
+    "truncation": true,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "max_epochs": 3,
+    "early_stopping_metric": "validation_macro_f1",
+    "early_stopping_patience": 1,
+    "gradient_clip_norm": 1.0,
+    "loss": "CrossEntropyLoss",
+    "random_seed": 42,
+    "dynamic_batch_trimming": true,
+    "cpu_threads": 4,
+    "reuse_existing_checkpoint": true,
+    "checkpoint_every_steps": 200,
+    "group_by_length": true,
+    "max_epochs_note": "Specification default is 5. Set to 3 for the executed CPU-only run (AMD Ryzen 5 3500U, ~1.8 h/epoch); early stopping on validation macro F1 remains active. Use 5 on a GPU."
+  }
+}

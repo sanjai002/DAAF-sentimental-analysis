@@ -1,0 +1,25 @@
+{
+  "name": "Emoji Sentiment Ranking v1.0",
+  "authors": "Petra Kralj Novak, Jasmina Smailovic, Borut Sluban, Igor Mozetic",
+  "publication": "Sentiment of Emojis. PLoS ONE 10(12): e0144296, 2015. doi:10.1371/journal.pone.0144296",
+  "repository": "CLARIN.SI, http://hdl.handle.net/11356/1048",
+  "download_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1048/Emoji_Sentiment_Data_v1.0.csv",
+  "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+  "file": "Emoji_Sentiment_Data_v1.0.csv",
+  "sha256": "97465d4cf7e039fdca3f567310a4a9c225aa75e194945ccdb752df415ac6c201",
+  "original_format": "One row per emoji: Emoji, Unicode codepoint, Occurrences, Position, Negative, Neutral, Positive (tweet counts by human-annotated sentiment), Unicode name, Unicode block",
+  "entries": 969,
+  "sha256_verified": "97465d4cf7e039fdca3f567310a4a9c225aa75e194945ccdb752df415ac6c201",
+  "transformation": "p_c = (N_c + s) / (N + 3s), s = laplace_smoothing; score = p_pos - p_neg",
+  "lookup_order": [
+    "exact sequence",
+    "canonical (variation selectors and skin tones removed)",
+    "ZWJ sequence -> mean of recognised components"
+  ],
+  "lexicon_settings": {
+    "laplace_smoothing": 1.0,
+    "min_occurrences": 1,
+    "positive_score_threshold": 0.1,
+    "negative_score_threshold": -0.1
+  }
+}

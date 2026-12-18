@@ -1,0 +1,123 @@
+Training on cpu with 4 CPU threads
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 1673.42it/s]
+[transformers] [1mDistilBertForSequenceClassification LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_transform.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+classifier.bias         | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1 step 100/1426 loss=1.0436 (5.93s/step, ~131.0 min left in epoch)
+epoch 1 step 200/1426 loss=0.9504 (7.37s/step, ~150.5 min left in epoch)
+epoch 1 step 300/1426 loss=0.8782 (7.37s/step, ~138.3 min left in epoch)
+epoch 1 step 400/1426 loss=0.8323 (7.05s/step, ~120.6 min left in epoch)
+epoch 1 step 500/1426 loss=0.8022 (6.74s/step, ~104.0 min left in epoch)
+epoch 1 step 600/1426 loss=0.7817 (6.50s/step, ~89.5 min left in epoch)
+epoch 1 step 700/1426 loss=0.7651 (6.31s/step, ~76.4 min left in epoch)
+epoch 1 step 800/1426 loss=0.7508 (6.14s/step, ~64.1 min left in epoch)
+epoch 1 step 900/1426 loss=0.7399 (6.02s/step, ~52.8 min left in epoch)
+epoch 1 step 1000/1426 loss=0.7322 (5.89s/step, ~41.8 min left in epoch)
+epoch 1 step 1100/1426 loss=0.7233 (5.80s/step, ~31.5 min left in epoch)
+epoch 1 step 1200/1426 loss=0.7170 (5.89s/step, ~22.2 min left in epoch)
+
+===== restart 2026-12-16 01:52:39 (previous run interrupted by reboot at epoch 1 step ~1200; no checkpoint) =====
+Training on cpu with 4 CPU threads
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 4255.93it/s]
+[transformers] [1mDistilBertForSequenceClassification LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_transform.bias    | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1 step 100/1426 loss=1.0436 (4.45s/step, ~98.4 min left in epoch)
+epoch 1 step 200/1426 loss=0.9504 (4.66s/step, ~95.3 min left in epoch)
+  resume checkpoint saved (epoch 1 step 200)
+epoch 1 step 300/1426 loss=0.8782 (4.59s/step, ~86.2 min left in epoch)
+epoch 1 step 400/1426 loss=0.8323 (4.56s/step, ~77.9 min left in epoch)
+  resume checkpoint saved (epoch 1 step 400)
+epoch 1 step 500/1426 loss=0.8022 (4.50s/step, ~69.4 min left in epoch)
+epoch 1 step 600/1426 loss=0.7817 (4.40s/step, ~60.6 min left in epoch)
+  resume checkpoint saved (epoch 1 step 600)
+epoch 1 step 700/1426 loss=0.7651 (4.35s/step, ~52.6 min left in epoch)
+epoch 1 step 800/1426 loss=0.7508 (4.29s/step, ~44.7 min left in epoch)
+  resume checkpoint saved (epoch 1 step 800)
+epoch 1 step 900/1426 loss=0.7399 (4.29s/step, ~37.6 min left in epoch)
+epoch 1 step 1000/1426 loss=0.7322 (4.24s/step, ~30.1 min left in epoch)
+  resume checkpoint saved (epoch 1 step 1000)
+epoch 1 step 1100/1426 loss=0.7233 (4.23s/step, ~23.0 min left in epoch)
+epoch 1 step 1200/1426 loss=0.7170 (4.23s/step, ~15.9 min left in epoch)
+  resume checkpoint saved (epoch 1 step 1200)
+epoch 1 step 1300/1426 loss=0.7102 (4.25s/step, ~8.9 min left in epoch)
+epoch 1 step 1400/1426 loss=0.7046 (4.28s/step, ~1.9 min left in epoch)
+  resume checkpoint saved (epoch 1 step 1400)
+epoch 1: train_loss=0.7028 val_loss=0.6232 val_acc=0.7310 val_macroF1=0.7043 (104.0 min)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.01s/it]Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.01s/it]
+  new best checkpoint saved (epoch 1)
+epoch 2 step 100/1426 loss=0.5573 (3.99s/step, ~88.2 min left in epoch)
+epoch 2 step 200/1426 loss=0.5447 (3.90s/step, ~79.7 min left in epoch)
+  resume checkpoint saved (epoch 2 step 200)
+epoch 2 step 300/1426 loss=0.5393 (3.99s/step, ~74.9 min left in epoch)
+epoch 2 step 400/1426 loss=0.5448 (3.98s/step, ~68.1 min left in epoch)
+  resume checkpoint saved (epoch 2 step 400)
+epoch 2 step 500/1426 loss=0.5444 (4.06s/step, ~62.6 min left in epoch)
+epoch 2 step 600/1426 loss=0.5416 (4.03s/step, ~55.5 min left in epoch)
+  resume checkpoint saved (epoch 2 step 600)
+epoch 2 step 700/1426 loss=0.5383 (4.06s/step, ~49.1 min left in epoch)
+epoch 2 step 800/1426 loss=0.5389 (4.05s/step, ~42.3 min left in epoch)
+  resume checkpoint saved (epoch 2 step 800)
+epoch 2 step 900/1426 loss=0.5394 (4.09s/step, ~35.9 min left in epoch)
+epoch 2 step 1000/1426 loss=0.5369 (4.06s/step, ~28.8 min left in epoch)
+  resume checkpoint saved (epoch 2 step 1000)
+epoch 2 step 1100/1426 loss=0.5358 (4.07s/step, ~22.1 min left in epoch)
+epoch 2 step 1200/1426 loss=0.5330 (4.06s/step, ~15.3 min left in epoch)
+  resume checkpoint saved (epoch 2 step 1200)
+epoch 2 step 1300/1426 loss=0.5316 (4.07s/step, ~8.5 min left in epoch)
+epoch 2 step 1400/1426 loss=0.5304 (4.06s/step, ~1.8 min left in epoch)
+  resume checkpoint saved (epoch 2 step 1400)
+epoch 2: train_loss=0.5298 val_loss=0.6196 val_acc=0.7415 val_macroF1=0.7265 (96.8 min)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.90s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.90s/it]
+  new best checkpoint saved (epoch 2)
+epoch 3 step 100/1426 loss=0.4405 (3.87s/step, ~85.5 min left in epoch)
+epoch 3 step 200/1426 loss=0.4290 (3.89s/step, ~79.5 min left in epoch)
+  resume checkpoint saved (epoch 3 step 200)
+epoch 3 step 300/1426 loss=0.4254 (3.97s/step, ~74.4 min left in epoch)
+epoch 3 step 400/1426 loss=0.4239 (3.95s/step, ~67.6 min left in epoch)
+  resume checkpoint saved (epoch 3 step 400)
+epoch 3 step 500/1426 loss=0.4258 (4.02s/step, ~62.0 min left in epoch)
+epoch 3 step 600/1426 loss=0.4228 (4.01s/step, ~55.2 min left in epoch)
+  resume checkpoint saved (epoch 3 step 600)
+epoch 3 step 700/1426 loss=0.4231 (4.03s/step, ~48.8 min left in epoch)
+epoch 3 step 800/1426 loss=0.4245 (4.02s/step, ~41.9 min left in epoch)
+  resume checkpoint saved (epoch 3 step 800)
+epoch 3 step 900/1426 loss=0.4246 (4.03s/step, ~35.3 min left in epoch)
+epoch 3 step 1000/1426 loss=0.4221 (4.05s/step, ~28.7 min left in epoch)
+  resume checkpoint saved (epoch 3 step 1000)
+epoch 3 step 1100/1426 loss=0.4234 (4.11s/step, ~22.3 min left in epoch)
+epoch 3 step 1200/1426 loss=0.4260 (4.14s/step, ~15.6 min left in epoch)
+  resume checkpoint saved (epoch 3 step 1200)
+epoch 3 step 1300/1426 loss=0.4256 (4.18s/step, ~8.8 min left in epoch)
+epoch 3 step 1400/1426 loss=0.4269 (4.20s/step, ~1.8 min left in epoch)
+  resume checkpoint saved (epoch 3 step 1400)
+epoch 3: train_loss=0.4256 val_loss=0.6441 val_acc=0.7495 val_macroF1=0.7333 (100.8 min)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.10s/it]Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.10s/it]
+  new best checkpoint saved (epoch 3)
+best epoch: 3 | best validation macro F1: 0.7333

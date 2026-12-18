@@ -1,0 +1,6 @@
+group,samples,emoji_unavailable,mean_weight_vader,mean_weight_distilbert,mean_weight_emoji,pred_dist_Negative,pred_dist_Neutral,pred_dist_Positive,daaf_accuracy,vader_accuracy,distilbert_accuracy,daaf_macro_f1
+all three agree,0,0,,,,,,,,,,
+two agree,0,0,,,,,,,,,,
+all disagree,0,0,,,,,,,,,,
+emoji unavailable: VADER and DistilBERT agree,1246,1246,0.30243590549552624,0.6975640945044738,0.0,0.09309791332263243,0.5128410914927769,0.3940609951845907,0.8009630818619583,0.8009630818619583,0.8009630818619583,0.7756773868876249
+emoji unavailable: VADER and DistilBERT disagree,754,754,0.3088851657459279,0.691114834254072,0.0,0.2440318302387268,0.3249336870026525,0.43103448275862066,0.6604774535809018,0.25862068965517243,0.6644562334217506,0.6555877764991689
