@@ -16,5 +16,6 @@ Stage_4_Sentiment_Engines/results/models/*/best_model/*.bin
 # OS / editor
 .DS_Store
 .vscode/
+.serena/
 core/tools/presentations/node_modules/
 core/tools/presentations/content.json
