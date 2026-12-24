@@ -1,5 +1,6 @@
 # Environments
-.venv/
+.venv
+.venv-hdd-backup/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

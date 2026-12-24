@@ -75,6 +75,8 @@ python -m pip install -r requirements.txt --extra-index-url https://download.pyt
 python -m pytest -q core/tests
 ```
 
+* **Slow start-up?** Keep the environment on an SSD. If the project folder is on a hard disk, run
+  `python -m venv ~/.venvs/daaf && ln -s ~/.venvs/daaf .venv` in place of the first command in step 1 (Linux/macOS).
 * For an NVIDIA GPU, install a CUDA build of PyTorch from https://pytorch.org first, then
   `python -m pip install -r requirements.txt`.
 * `requirements.txt` also installs the project's `daaf` package from `core/src/`.
